@@ -151,6 +151,7 @@ class Cassette:
         exists = self.path.exists()
         self.recording = mode == "record" or (mode == "once" and not exists)
         self.interactions = [] if self.recording or not exists else load(self.path)
+        self.keep = True  # set to False to throw the recording away
         self._unused = list(self.interactions)
         self._secrets: set[str] = set()
         self._lock = threading.Lock()
@@ -225,7 +226,7 @@ class Cassette:
 
     def save(self) -> None:
         """Write the file in one step, so a crash never leaves half a cassette."""
-        if not self.recording or not (self.interactions or self.path.exists()):
+        if not self.recording or not self.keep or not (self.interactions or self.path.exists()):
             return
         # A later request can use a key that an earlier body already contained.
         for item in self.interactions:
