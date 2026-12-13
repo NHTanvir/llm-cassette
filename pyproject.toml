@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-cassette"
+version = "0.1.0"
+description = "Record LLM API calls from OpenAI, Anthropic and Gemini and replay them offline in tests"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "NHTanvir" }]
+keywords = ["llm", "testing", "pytest", "vcr", "record-replay", "openai", "anthropic", "gemini"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27", "pytest>=8", "ruff>=0.14"]
+
+[project.urls]
+Repository = "https://github.com/NHTanvir/llm-cassette"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+ignore = ["E501"]
