@@ -17,6 +17,12 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["httpx>=0.27", "pytest>=8", "ruff>=0.14"]
 
+[project.scripts]
+llm-cassette = "llm_cassette.cli:main"
+
+[project.entry-points.pytest11]
+llm_cassette = "llm_cassette.plugin"
+
 [project.urls]
 Repository = "https://github.com/NHTanvir/llm-cassette"
 
